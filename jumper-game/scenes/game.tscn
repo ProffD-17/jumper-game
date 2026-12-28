@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://jvrxllie7cji"]
+
+[ext_resource type="PackedScene" uid="uid://bw58jjcjpwpq4" path="res://scenes/player.tscn" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://qmojurfhssue" path="res://scenes/killzone.tscn" id="2_lnu2h"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kl8fp"]
+
+[node name="Game" type="Node2D" unique_id=1214100714]
+
+[node name="Player" parent="." unique_id=48235180 instance=ExtResource("1_yqjtg")]
+position = Vector2(0, -27)
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1961811426]
+
+[node name="Killzone" parent="." unique_id=213653612 instance=ExtResource("2_lnu2h")]
+position = Vector2(0, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=1098521240]
+position = Vector2(-1, 66)
+shape = SubResource("WorldBoundaryShape2D_kl8fp")
