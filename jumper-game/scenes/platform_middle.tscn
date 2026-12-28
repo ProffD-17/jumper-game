@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://wf5ekt4dur6a"]
+
+[ext_resource type="Texture2D" uid="uid://dyv3ocjq6iv1d" path="res://assets/sprites/dirt_platform.png" id="1_7q5m8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d8gme"]
+size = Vector2(16, 8)
+
+[node name="PlatformMiddle" type="StaticBody2D" unique_id=1455554576]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=119346121]
+texture = ExtResource("1_7q5m8")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 9)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1373124650]
+shape = SubResource("RectangleShape2D_d8gme")
