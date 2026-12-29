@@ -142,13 +142,12 @@ func shift_platforms(delta):
 		platform.global_position.x -= PLATFORM_PIECE_WIDTH_PX * delta * PLATFORMS_SPEED
 
 
-
 # check if enogh room has passed since the last platform for a row
 func platform_tile_width_passed(platform_row):
 	# check its not null
 	if platform_row.last_platform_tile != null:
 		# check if a platform tile width hasnt passed
-		if right_side_of_platform_tile_x(platform_row.last_platform_tile) > (right_screen_x - PLATFORM_PIECE_WIDTH_PX):
+		if right_side_of_platform_tile_x(platform_row.last_platform_tile) > right_screen_x:
 			return false
 	return true
 
