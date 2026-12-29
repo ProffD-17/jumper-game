@@ -5,13 +5,9 @@ var platform_start = preload("res://scenes/platform_left.tscn")
 var platform_middle = preload("res://scenes/platform_middle.tscn")
 var platform_end = preload("res://scenes/platform_right.tscn")
 
-# calculate platform rows - the rows the platforms will spawn in
-# get sides of the screen x position
-var camera = get_viewport().get_camera_2d()
-var camera_size = get_viewport().get_visible_rect().size / camera.zoom
-var camera_position = camera.global_position
-var right_screen_x = camera_position - camera_size.x / 2
-var left_screen_x = camera_position + camera_size.x / 2
+var right_screen_x
+var left_screen_x
+
 
 const PLATFORM_ROWS = 4
 # min amount of space between platforms
@@ -23,7 +19,7 @@ const MAX_PLATFORM_SIZE = 10
 
 # initialise platform rows dict
 var platform_rows = []
-func init_platform_rows_dict():
+func init_platform_rows_dict(camera_size):
 	for platform_number in range(PLATFORM_ROWS):
 		platform_rows.append({
 			"row": platform_number + 1,
@@ -31,18 +27,28 @@ func init_platform_rows_dict():
 			"platform_spawning": false,
 			"platform_spawning_length": 0,
 			"platforms": {}, # not going to use this so far
-			"y_position": (camera_size.y / platform_number) - (camera_size.y / PLATFORM_ROWS)
+			"y_position": (camera_size.y / platform_number) - (camera_size.y / PLATFORM_ROWS)  # calculate platform rows - the rows the platforms will spawn in
 		})
 
 
 # spawn a bunch of platforms in to start
 func _ready() -> void:
-	init_platform_rows_dict()
+	# get sides of the screen x position
+	var camera = get_viewport().get_camera_2d()
+	var camera_size = get_viewport().get_visible_rect().size / camera.zoom
+	var camera_position = camera.global_position
+	right_screen_x = camera_position - camera_size.x / 2
+	left_screen_x = camera_position + camera_size.x / 2
+	init_platform_rows_dict(camera_size)
+	
 
 
 # spawn, delete and move platforms
 func _process(_delta: float) -> void:
+	# spawn new platform parts
 	spawn_platforms()
+	# move platforms
+	
 
 # spawn a platform in each row if appropriate
 func spawn_platforms():
@@ -52,7 +58,7 @@ func spawn_platforms():
 			# descide wheather to end or continue platform
 			if randi_range(MIN_PLATFORM_SIZE, MAX_PLATFORM_SIZE) < randi_range(platform_row.platform_spawning_length, MAX_PLATFORM_SIZE): # this should make there be a higher chance of the platform ending as the size increases
 				# end platform
-				pass
+				spawn_platform_end(platform_row)
 			else:
 				# continue platform
 				spawn_platform_middle(platform_row)
@@ -73,7 +79,7 @@ func spawn_platform_start(platform_row):
 	# make platfom start
 	var new_platform_start = platform_start.instantiate()
 	# add it to the game
-	get_tree().current_scene.add_child(new_platform_start)
+	add_child(new_platform_start)
 	# position it
 	new_platform_start.global_position = Vector2(right_screen_x, platform_row.y_position)
 	# update info in platform row dict
@@ -86,9 +92,22 @@ func spawn_platform_start(platform_row):
 func spawn_platform_middle(platform_row):
 	# make platform part
 	var new_platform = platform_middle.instantiate()
-	get_tree().current_scene.add_child(new_platform)
+	add_child(new_platform)
 	# position it
 	new_platform.global_position = Vector2(right_screen_x, platform_row.y_position)
 	# udate info in platform row dict
 	platform_row.last_platform_x = right_screen_x
 	platform_row.platform_spawning_length += 1
+
+
+# spawn the end of a platform and update info in platform row dict
+func spawn_platform_end(platform_row):
+	# make platform part
+	var new_platform_end = platform_end.instantiate()
+	add_child(new_platform_end)
+	# position it
+	new_platform_end.global_position = Vector2(right_screen_x, platform_row.y_position)
+	# update platform row dict info
+	platform_row.last_platform_x = right_screen_x
+	platform_row.platform_spawning = false
+	platform_row.platform_spawing_length = 0
