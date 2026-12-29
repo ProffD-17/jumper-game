@@ -37,8 +37,8 @@ func _ready() -> void:
 	var camera = get_viewport().get_camera_2d()
 	var camera_size = get_viewport().get_visible_rect().size / camera.zoom
 	var camera_position = camera.global_position
-	right_screen_x = camera_position - camera_size.x / 2
-	left_screen_x = camera_position + camera_size.x / 2
+	right_screen_x = camera_position.x - camera_size.x / 2
+	left_screen_x = camera_position.x + camera_size.x / 2
 	init_platform_rows_dict(camera_size)
 	
 
