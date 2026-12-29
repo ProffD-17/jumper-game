@@ -18,15 +18,18 @@ const PLATFORM_ROWS = 4
 const MIN_PLATFORM_GAP = 10
 const MAX_PLATFORM_GAP = 100
 
+const MIN_PLATFORM_SIZE = 2
+const MAX_PLATFORM_SIZE = 10
+
 # initialise platform rows dict
 var platform_rows = []
 func init_platform_rows_dict():
 	for platform_number in range(PLATFORM_ROWS):
-		platforms.append({
+		platform_rows.append({
 			"row": platform_number + 1,
-			"platforms": 0,
 			"last_platform_x": null,
 			"platform_spawning": false,
+			"platform_spawning_length": 0,
 			"platforms": {},
 			"y_position": (camera_size.y / platform_number) - (camera_size.y / PLATFORM_ROWS)
 		})
@@ -39,21 +42,32 @@ func _ready() -> void:
 
 
 # spawn, delete and move platforms
-func _process(delta: float) -> void:
-	spawn_platforms_column()
+func _process(_delta: float) -> void:
+	spawn_platforms()
 
 # spawn a platform in each row if appropriate
-func spawn_platforms_column():
-	for platform_row in platfom_rows:
+func spawn_platforms():
+	for platform_row in platform_rows:
 		# check if platform is already spawning
-		if platform.platform_spawning:
+		if platform_row.platform_spawning:
 			# descide wheather to end or continue platform
-			
+			if randi_range(MIN_PLATFORM_SIZE, MAX_PLATFORM_SIZE) < randi_range(platform_row.platform_spawning_length, MAX_PLATFORM_SIZE): # this should make there be a higher chance of the platform ending as the size increases
+				# end platform
+				pass
+			else:
+				# continue platform
+				pass
+		
 		# check if enough space between last platform to spawn
-		if platform.last_platform_x:
-			if platform.last_platform_x < right_screen_x - MIN_PLATFORM_GAP:
+		if platform_row.last_platform_x:
+			if platform_row.last_platform_x < (right_screen_x - MIN_PLATFORM_GAP):
 				# chose wheather to spawn a new platform or not
-				
+				if randi_range(platform_row.last_platform_x, MAX_PLATFORM_GAP) > randi_range(MIN_PLATFORM_GAP, MAX_PLATFORM_GAP): # should be more likley to spawn a platform the further the last spawned platform gets
+					# spawn a new platform
+					pass
+				else:
+					# update values in platform_rows
+					pass
 
 func spawn_platform_start(y_position):
 	# make platfom start
