@@ -17,12 +17,14 @@ const PLATFORM_PIECE_WIDTH_PX = 16
 
 # space between platforms
 const MIN_PLATFORM_GAP_PX = PLATFORM_PIECE_WIDTH_PX * 2 # two tiles
-const MAX_PLATFORM_GAP_PX = PLATFORM_PIECE_WIDTH_PX * 15
+const MAX_PLATFORM_GAP_PX = PLATFORM_PIECE_WIDTH_PX * 25 # 25 tiles
 
 # size of platforms
 const MIN_PLATFORM_SIZE = 2
 const MAX_PLATFORM_SIZE = 10
 
+# how fast the platforms move in platform piece width(16px) per second
+const PLATFORMS_SPEED = 2
 
 # list of all the platfoms
 var platforms = []
@@ -71,32 +73,19 @@ func spawn_platforms():
 				if randi_range(MIN_PLATFORM_SIZE, MAX_PLATFORM_SIZE) < randi_range(platform_row.platform_spawning_length, MAX_PLATFORM_SIZE): # this should make there be a higher chance of the platform ending as the size increases
 					# end platform
 					spawn_platform_end(platform_row)
-					if platform_row.row_number == 1:
-						print("end platform")
 				else:
 					# continue platform
 					spawn_platform_middle(platform_row)
-					if platform_row.row_number == 1:
-						print("continued platform")
 			
 			# check for null
-			elif platform_row.last_platform_tile:
+			elif platform_row.last_platform_tile != null:
 				# chose wheather to spawn a new platform or not and check if enough space between last platform to spawn
 				if platform_row.last_platform_tile.global_position.x < (right_screen_x - MIN_PLATFORM_GAP_PX) and randi_range(platform_row.last_platform_tile.global_position.x, MAX_PLATFORM_GAP_PX) > randi_range(MIN_PLATFORM_GAP_PX, MAX_PLATFORM_GAP_PX): # should be more likley to spawn a platform the further the last spawned platform gets:
 					# spawn a new platform
 					spawn_platform_start(platform_row)
-					if platform_row.row_number == 1:
-						print("started platform")
-				else:
-					# update last platform x
-					platform_row.last_platform_tile.global_position.x -= PLATFORM_PIECE_WIDTH_PX
-					if platform_row.row_number == 1:
-						print("made gap")
 			else:
-				# spawn a new platform to start the game
+				# spawn a new platform to start the row
 				spawn_platform_start(platform_row)
-				if platform_row.row_number == 1:
-					print("started platform")
 
 # spawn the start of a platform in a row and update related info in platform row dict
 func spawn_platform_start(platform_row):
@@ -116,7 +105,6 @@ func spawn_platform_start(platform_row):
 
 # spawn the middle of a platform in a row and update related info in platform row dict
 func spawn_platform_middle(platform_row):
-
 	# make platform part
 	var new_platform = platform_middle.instantiate()
 	add_child(new_platform)
@@ -131,7 +119,6 @@ func spawn_platform_middle(platform_row):
 
 # spawn the end of a platform and update info in platform row dict
 func spawn_platform_end(platform_row):
-
 	# make platform part
 	var new_platform_end = platform_end.instantiate()
 	add_child(new_platform_end)
@@ -148,7 +135,7 @@ func spawn_platform_end(platform_row):
 # move all the platforms to the left by one platform size
 func shift_platforms(delta):
 	for platform in platforms:
-		platform.global_position.x -= PLATFORM_PIECE_WIDTH_PX * delta
+		platform.global_position.x -= PLATFORM_PIECE_WIDTH_PX * delta * PLATFORMS_SPEED
 
 
 
