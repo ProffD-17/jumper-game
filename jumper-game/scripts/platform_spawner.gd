@@ -12,16 +12,17 @@ var left_screen_x
 # amount of rows of plaatforms
 const PLATFORM_ROWS = 4
 
+# how wide a platfom segment is in px
+const PLATFORM_PIECE_WIDTH_PX = 16
+
 # space between platforms
-const MIN_PLATFORM_GAP = 10
-const MAX_PLATFORM_GAP = 100
+const MIN_PLATFORM_GAP_PX = PLATFORM_PIECE_WIDTH_PX * 2 # two tiles
+const MAX_PLATFORM_GAP_PX = PLATFORM_PIECE_WIDTH_PX * 15
 
 # size of platforms
 const MIN_PLATFORM_SIZE = 2
 const MAX_PLATFORM_SIZE = 10
 
-# how wide a platfom segment is in px
-const PLATFORM_PIECE_WIDTH_PX = 16
 
 # list of all the platfoms
 var platforms = []
@@ -81,7 +82,7 @@ func spawn_platforms():
 			# check for null
 			elif platform_row.last_platform_tile:
 				# chose wheather to spawn a new platform or not and check if enough space between last platform to spawn
-				if platform_row.last_platform_tile.global_position.x < (right_screen_x - MIN_PLATFORM_GAP) and randi_range(platform_row.last_platform_tile.global_position.x, MAX_PLATFORM_GAP) > randi_range(MIN_PLATFORM_GAP, MAX_PLATFORM_GAP): # should be more likley to spawn a platform the further the last spawned platform gets:
+				if platform_row.last_platform_tile.global_position.x < (right_screen_x - MIN_PLATFORM_GAP_PX) and randi_range(platform_row.last_platform_tile.global_position.x, MAX_PLATFORM_GAP_PX) > randi_range(MIN_PLATFORM_GAP_PX, MAX_PLATFORM_GAP_PX): # should be more likley to spawn a platform the further the last spawned platform gets:
 					# spawn a new platform
 					spawn_platform_start(platform_row)
 					if platform_row.row_number == 1:
@@ -154,8 +155,8 @@ func shift_platforms(delta):
 # check if enogh room has passed since the last platform for a row
 func platform_tile_width_passed(platform_row):
 	# check its not null
-	if platform_row.last_platform_tile:
-		# check if a platform tile width has passed
-		if platform_row.last_platform_tile.global_position.x > (right_screen_x + PLATFORM_PIECE_WIDTH_PX):
+	if platform_row.last_platform_tile != null:
+		# check if a platform tile width hasnt passed
+		if platform_row.last_platform_tile.global_position.x > (right_screen_x - PLATFORM_PIECE_WIDTH_PX):
 			return false
 	return true
