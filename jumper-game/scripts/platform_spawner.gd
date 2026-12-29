@@ -28,29 +28,28 @@ var platforms = []
 
 # initialise platform rows dict
 var platform_rows = []
-func init_platform_rows_dict(camera_size):
+func init_platform_rows_dict(camera_size, camera_position):
 	for platform_number in range(1, PLATFORM_ROWS + 1):
 		platform_rows.append({
 			"row": platform_number,
 			"last_platform_x": null,
 			"platform_spawning": false,
 			"platform_spawning_length": 0,
-			"y_position": ((camera_size.y / PLATFORM_ROWS) * platform_number) - (camera_size.y / (PLATFORM_ROWS * 2))  # calculate platform rows (the rows the platforms will spawn in)
+			"y_position": ((camera_size.y / PLATFORM_ROWS) * platform_number) - (camera_size.y / (PLATFORM_ROWS * 2)) - (camera_size.y / 2)  # calculate platform rows (the rows the platforms will spawn in)
 		})
-		print(platform_rows[platform_number - 1]["y_position"])
-	print(platform_rows)
-	print(camera_size)
 
 
-# spawn a bunch of platforms in to start
+
 func _ready() -> void:
 	# get sides of the screen x position
 	var camera = get_viewport().get_camera_2d()
 	var camera_size = get_viewport().get_visible_rect().size / camera.zoom
 	var camera_position = camera.global_position
-	right_screen_x = camera_position.x - camera_size.x / 2
-	left_screen_x = camera_position.x + camera_size.x / 2
-	init_platform_rows_dict(camera_size)
+	right_screen_x = camera_position.x + camera_size.x / 2
+	left_screen_x = camera_position.x - camera_size.x / 2
+	init_platform_rows_dict(camera_size, camera_position)
+	# todo make screen fill with platforms to start
+	
 
 
 # spawn, delete and move platforms
@@ -102,6 +101,9 @@ func spawn_platform_start(platform_row):
 	platform_row.platform_spawning_length = 1
 	# add to platform list
 	platforms.append(new_platform_start)
+	
+	print("spawned platform at y: " + str(new_platform_start.global_position.y))
+	print("rows y height: " + str(platform_row.y_position))
 
 
 # spawn the middle of a platform in a row and update related info in platform row dict
