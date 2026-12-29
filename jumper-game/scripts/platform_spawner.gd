@@ -29,14 +29,17 @@ var platforms = []
 # initialise platform rows dict
 var platform_rows = []
 func init_platform_rows_dict(camera_size):
-	for platform_number in range(PLATFORM_ROWS):
+	for platform_number in range(1, PLATFORM_ROWS + 1):
 		platform_rows.append({
-			"row": platform_number + 1,
+			"row": platform_number,
 			"last_platform_x": null,
 			"platform_spawning": false,
 			"platform_spawning_length": 0,
-			"y_position": (camera_size.y / platform_number) - (camera_size.y / PLATFORM_ROWS)  # calculate platform rows - the rows the platforms will spawn in
+			"y_position": ((camera_size.y / PLATFORM_ROWS) * platform_number) - (camera_size.y / (PLATFORM_ROWS * 2))  # calculate platform rows (the rows the platforms will spawn in)
 		})
+		print(platform_rows[platform_number - 1]["y_position"])
+	print(platform_rows)
+	print(camera_size)
 
 
 # spawn a bunch of platforms in to start
@@ -51,11 +54,11 @@ func _ready() -> void:
 
 
 # spawn, delete and move platforms
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	# spawn new platform parts
 	spawn_platforms()
 	# move platforms
-	shift_platforms()
+	shift_platforms(delta)
 
 
 # spawn a platform in each row if appropriate
@@ -81,6 +84,9 @@ func spawn_platforms():
 				else:
 					# update last platform x
 					platform_row.last_platform_x -= PLATFORM_PIECE_WIDTH_PX
+		else:
+			# spawn a new platform to start the game
+			spawn_platform_start(platform_row)
 
 # spawn the start of a platform in a row and update related info in platform row dict
 func spawn_platform_start(platform_row):
@@ -100,6 +106,7 @@ func spawn_platform_start(platform_row):
 
 # spawn the middle of a platform in a row and update related info in platform row dict
 func spawn_platform_middle(platform_row):
+
 	# make platform part
 	var new_platform = platform_middle.instantiate()
 	add_child(new_platform)
@@ -114,6 +121,7 @@ func spawn_platform_middle(platform_row):
 
 # spawn the end of a platform and update info in platform row dict
 func spawn_platform_end(platform_row):
+
 	# make platform part
 	var new_platform_end = platform_end.instantiate()
 	add_child(new_platform_end)
@@ -128,6 +136,6 @@ func spawn_platform_end(platform_row):
 
 
 # move all the platforms to the left by one platform size
-func shift_platforms():
+func shift_platforms(delta):
 	for platform in platforms:
-		platform.global_position -= PLATFORM_PIECE_WIDTH_PX
+		platform.global_position.x -= PLATFORM_PIECE_WIDTH_PX * delta
