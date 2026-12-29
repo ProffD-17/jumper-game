@@ -30,7 +30,7 @@ func init_platform_rows_dict():
 			"last_platform_x": null,
 			"platform_spawning": false,
 			"platform_spawning_length": 0,
-			"platforms": {},
+			"platforms": {}, # not going to use this so far
 			"y_position": (camera_size.y / platform_number) - (camera_size.y / PLATFORM_ROWS)
 		})
 
@@ -64,15 +64,19 @@ func spawn_platforms():
 				# chose wheather to spawn a new platform or not
 				if randi_range(platform_row.last_platform_x, MAX_PLATFORM_GAP) > randi_range(MIN_PLATFORM_GAP, MAX_PLATFORM_GAP): # should be more likley to spawn a platform the further the last spawned platform gets
 					# spawn a new platform
-					pass
+					spawn_platform_start(platform_row)
 				else:
 					# update values in platform_rows
 					pass
 
-func spawn_platform_start(y_position):
+func spawn_platform_start(platform_row):
 	# make platfom start
 	var new_platform_start = platform_start.instantiate()
 	# add it to the game
 	get_tree().current_scene.add_child(new_platform_start)
 	# position it
-	new_platform_start.global_position = Vector2(right_screen_x, y_position)
+	new_platform_start.global_position = Vector2(right_screen_x, platform_row.y_position)
+	# updated info in platform row dict
+	platform_row.last_lplatform_x = right_screen_x
+	platform_row.platform_spawning = true
+	platform_row.platform_spawning_length = 1
