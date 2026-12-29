@@ -26,6 +26,9 @@ const MAX_PLATFORM_SIZE = 10
 # how fast the platforms move in platform piece width(16px) per second
 const PLATFORMS_SPEED = 2
 
+# offset so the full platform spawns off the screen
+const HALF_PLATFORM_OFFSET = PLATFORM_PIECE_WIDTH_PX / 2.0
+
 # list of all the platfoms
 var platforms = []
 
@@ -80,7 +83,8 @@ func spawn_platforms():
 			# check for null
 			elif platform_row.last_platform_tile != null:
 				# chose wheather to spawn a new platform or not and check if enough space between last platform to spawn
-				if platform_row.last_platform_tile.global_position.x < (right_screen_x - MIN_PLATFORM_GAP_PX) and randi_range(platform_row.last_platform_tile.global_position.x, MAX_PLATFORM_GAP_PX) > randi_range(MIN_PLATFORM_GAP_PX, MAX_PLATFORM_GAP_PX): # should be more likley to spawn a platform the further the last spawned platform gets:
+				#                                      min space passed                                          |              (this calculates the distance of the right side of the last platform from the right side of the screen)               chance calculator
+				if (right_side_of_platform_tile_x(platform_row.last_platform_tile) < (right_screen_x - MIN_PLATFORM_GAP_PX)) and randi_range(right_screen_x - (right_side_of_platform_tile_x(platform_row.last_platform_tile)), MAX_PLATFORM_GAP_PX) < randi_range(MIN_PLATFORM_GAP_PX, MAX_PLATFORM_GAP_PX): # should be more likley to spawn a platform the further the last spawned platform gets:
 					# spawn a new platform
 					spawn_platform_start(platform_row)
 			else:
@@ -94,7 +98,7 @@ func spawn_platform_start(platform_row):
 	# add it to the game
 	add_child(new_platform_start)
 	# position it
-	new_platform_start.global_position = Vector2(right_screen_x, platform_row.y_position)
+	new_platform_start.global_position = Vector2(right_screen_x + HALF_PLATFORM_OFFSET, platform_row.y_position)
 	# update info in platform row dict
 	platform_row.last_platform_tile = new_platform_start
 	platform_row.platform_spawning = true
@@ -109,7 +113,7 @@ func spawn_platform_middle(platform_row):
 	var new_platform = platform_middle.instantiate()
 	add_child(new_platform)
 	# position it
-	new_platform.global_position = Vector2(right_screen_x, platform_row.y_position)
+	new_platform.global_position = Vector2(right_screen_x + HALF_PLATFORM_OFFSET, platform_row.y_position)
 	# udate info in platform row dict
 	platform_row.last_platform_tile = new_platform
 	platform_row.platform_spawning_length += 1
@@ -123,7 +127,7 @@ func spawn_platform_end(platform_row):
 	var new_platform_end = platform_end.instantiate()
 	add_child(new_platform_end)
 	# position it
-	new_platform_end.global_position = Vector2(right_screen_x, platform_row.y_position)
+	new_platform_end.global_position = Vector2(right_screen_x + HALF_PLATFORM_OFFSET, platform_row.y_position)
 	# update platform row dict info
 	platform_row.last_platform_tile = new_platform_end
 	platform_row.platform_spawning = false
@@ -144,6 +148,12 @@ func platform_tile_width_passed(platform_row):
 	# check its not null
 	if platform_row.last_platform_tile != null:
 		# check if a platform tile width hasnt passed
-		if platform_row.last_platform_tile.global_position.x > (right_screen_x - PLATFORM_PIECE_WIDTH_PX):
+		if right_side_of_platform_tile_x(platform_row.last_platform_tile) > (right_screen_x - PLATFORM_PIECE_WIDTH_PX):
 			return false
 	return true
+
+
+# get the x of the right side of a platform tile, must be platform tile because size is assumed as PLATFORM_PIECE_SIZE_PX
+func right_side_of_platform_tile_x(platform_tile):
+	return platform_tile.global_position.x + HALF_PLATFORM_OFFSET
+	
