@@ -35,7 +35,6 @@ func init_platform_rows_dict():
 		})
 
 
-
 # spawn a bunch of platforms in to start
 func _ready() -> void:
 	init_platform_rows_dict()
@@ -56,7 +55,7 @@ func spawn_platforms():
 				pass
 			else:
 				# continue platform
-				pass
+				spawn_platform_middle(platform_row)
 		
 		# check if enough space between last platform to spawn
 		if platform_row.last_platform_x:
@@ -66,9 +65,10 @@ func spawn_platforms():
 					# spawn a new platform
 					spawn_platform_start(platform_row)
 				else:
-					# update values in platform_rows
+					# update last platform x
 					pass
 
+# spawn the start of a platform in a row and update related info in platform row dict
 func spawn_platform_start(platform_row):
 	# make platfom start
 	var new_platform_start = platform_start.instantiate()
@@ -76,7 +76,19 @@ func spawn_platform_start(platform_row):
 	get_tree().current_scene.add_child(new_platform_start)
 	# position it
 	new_platform_start.global_position = Vector2(right_screen_x, platform_row.y_position)
-	# updated info in platform row dict
-	platform_row.last_lplatform_x = right_screen_x
+	# update info in platform row dict
+	platform_row.last_platform_x = right_screen_x
 	platform_row.platform_spawning = true
 	platform_row.platform_spawning_length = 1
+
+
+# spawn the middle of a platform in a row and update related info in platform row dict
+func spawn_platform_middle(platform_row):
+	# make platform part
+	var new_platform = platform_middle.instantiate()
+	get_tree().current_scene.add_child(new_platform)
+	# position it
+	new_platform.global_position = Vector2(right_screen_x, platform_row.y_position)
+	# udate info in platform row dict
+	platform_row.last_platform_x = right_screen_x
+	platform_row.platform_spawning_length += 1
