@@ -30,7 +30,7 @@ const MIN_PLATFORM_SIZE_TILES = 4
 const MAX_PLATFORM_SIZE_TILES = 15
 
 # how fast the platforms move in platform piece width(16px) per second
-const PLATFORMS_SPEED = 5
+const PLATFORMS_SPEED = 8
 
 # offset so the full platform spawns off the screen
 const HALF_PLATFORM_OFFSET = PLATFORM_PIECE_WIDTH_PX / 2.0
@@ -64,7 +64,7 @@ func _ready() -> void:
 
 
 # spawn, delete and move platforms
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	# spawn new platform parts
 	spawn_platforms()
 	# move platforms
