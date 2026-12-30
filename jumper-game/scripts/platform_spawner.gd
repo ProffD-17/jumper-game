@@ -135,7 +135,8 @@ func spawn_platform_end(platform_row):
 	add_child(new_platform_end)
 	# position it
 	new_platform_end.global_position = Vector2(right_side_of_platform_tile_x(platform_row.last_platform_tile) + HALF_PLATFORM_OFFSET, platform_row.y_position)
-	print("16? " + str(new_platform_end.global_position.x - platform_row.last_platform_tile.global_position.x))
+	print("right x of last tile: " + str(right_side_of_platform_tile_x(platform_row.last_platform_tile)))
+	print("left x of new tile: " + str(new_platform_end.global_position.x - HALF_PLATFORM_OFFSET))
 	# update platform row dict info
 	platform_row.last_platform_tile = new_platform_end
 	platform_row.platform_spawning = false
