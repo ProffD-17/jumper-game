@@ -60,7 +60,15 @@ func _ready() -> void:
 	right_screen_x = camera_position.x + camera_size.x / 2
 	left_screen_x = camera_position.x - camera_size.x / 2
 	init_platform_rows_dict(camera_size)
-	# todo make screen fill with platforms to start
+	
+	# make screen fill with platforms to start
+	if GameManager.game_loading:
+		for i in range(camera_size.x):
+			spawn_platforms()
+			shift_platforms()
+		GameManager.game_loading = false
+	else:
+		print("called ready in platform spawner but game loading is false")
 
 
 # spawn, delete and move platforms
@@ -135,8 +143,6 @@ func spawn_platform_end(platform_row):
 	add_child(new_platform_end)
 	# position it
 	new_platform_end.global_position = Vector2(right_side_of_platform_tile_x(platform_row.last_platform_tile) + HALF_PLATFORM_OFFSET, platform_row.y_position)
-	print("right x of last tile: " + str(right_side_of_platform_tile_x(platform_row.last_platform_tile)))
-	print("left x of new tile: " + str(new_platform_end.global_position.x - HALF_PLATFORM_OFFSET))
 	# update platform row dict info
 	platform_row.last_platform_tile = new_platform_end
 	platform_row.platform_spawning = false
@@ -146,9 +152,15 @@ func spawn_platform_end(platform_row):
 
 
 # move all the platforms to the left by one platform size
-func shift_platforms(delta):
-	for platform in platforms:
-		platform.global_position.x -= PLATFORM_PIECE_WIDTH_PX * delta * PLATFORMS_SPEED
+func shift_platforms(delta = null):
+	# do one pixel at a time when loading game
+	if GameManager.game_loading:
+		for platform in platforms:
+			platform.global_position.x -= 1
+	else:
+		# shift platforms normaly
+		for platform in platforms:
+			platform.global_position.x -= PLATFORM_PIECE_WIDTH_PX * delta * PLATFORMS_SPEED
 
 
 # check if enogh room has passed since the last platform for a row from the right side of the screen for a new tile to spawn
@@ -176,7 +188,7 @@ func right_side_of_platform_tile_x(platform_tile):
 	return platform_tile.global_position.x + HALF_PLATFORM_OFFSET
 
 
-# return if a new platform should be spawned in a row based chance increasing as the gap increases
+# return if a new platfoprm should be spawned in a row based chance increasing as the gap increases
 func new_platform_chance(platform_row) -> bool:
 	# get gap so far
 	var gap_px = float(right_screen_x - right_side_of_platform_tile_x(platform_row.last_platform_tile))

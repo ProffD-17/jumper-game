@@ -8,6 +8,9 @@ const JUMP_VELOCITY = -400.0
 
 # handle player jumping
 func _physics_process(delta: float) -> void:
+	# lock player movement when game is loading
+	if GameManager.game_loading:
+		return
 	# gravity
 	if not is_on_floor():
 		velocity += get_gravity() * delta
@@ -26,4 +29,4 @@ func _physics_process(delta: float) -> void:
 func kill():
 	queue_free()
 	print("you died")
-	# should also restart the game
+	GameManager.restart_game()

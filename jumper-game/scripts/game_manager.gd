@@ -10,4 +10,5 @@ func restart_game():
 	for i in range(game_restart_cooldown_seconds):
 		print(i + 1)
 		await get_tree().create_timer(1.0).timeout
+	game_loading = true
 	get_tree().reload_current_scene()
