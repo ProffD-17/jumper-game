@@ -26,8 +26,8 @@ const MAX_PLATFORM_GAP_TILES = 25
 const MAX_PLATFORM_GAP_PX = PLATFORM_PIECE_WIDTH_PX * MAX_PLATFORM_GAP_TILES
 
 # size of platforms
-const MIN_PLATFORM_SIZE = 2
-const MAX_PLATFORM_SIZE = 10
+const MIN_PLATFORM_SIZE_TILES = 4
+const MAX_PLATFORM_SIZE_TILES = 15
 
 # how fast the platforms move in platform piece width(16px) per second
 const PLATFORMS_SPEED = 5
@@ -46,7 +46,7 @@ func init_platform_rows_dict(camera_size):
 			"row_number": platform_number,
 			"last_platform_tile": null,
 			"platform_spawning": false,
-			"platform_spawning_length": 0,
+			"platform_spawning_length_tiles": 0,
 			"y_position": ((camera_size.y / PLATFORM_ROWS) * platform_number) - (camera_size.y / (PLATFORM_ROWS * 2)) - (camera_size.y / 2)  # calculate platform rows (the rows the platforms will spawn in)
 		})
 
@@ -61,7 +61,6 @@ func _ready() -> void:
 	left_screen_x = camera_position.x - camera_size.x / 2
 	init_platform_rows_dict(camera_size)
 	# todo make screen fill with platforms to start
-	
 
 
 # spawn, delete and move platforms
@@ -79,7 +78,7 @@ func spawn_platforms():
 			# check if platform is already spawning
 			if platform_row.platform_spawning:
 				# descide wheather to end or continue platform
-				if randi_range(MIN_PLATFORM_SIZE, MAX_PLATFORM_SIZE) < randi_range(platform_row.platform_spawning_length, MAX_PLATFORM_SIZE): # this should make there be a higher chance of the platform ending as the size increases
+				if end_platform_chance(platform_row): # this should make there be a higher chance of the platform ending as the size increases
 					# end platform
 					spawn_platform_end(platform_row)
 				else:
@@ -109,7 +108,7 @@ func spawn_platform_start(platform_row):
 	# update info in platform row dict
 	platform_row.last_platform_tile = new_platform_start
 	platform_row.platform_spawning = true
-	platform_row.platform_spawning_length = 1
+	platform_row.platform_spawning_length_tiles = 1
 	# add to platform list
 	platforms.append(new_platform_start)
 
@@ -123,7 +122,7 @@ func spawn_platform_middle(platform_row):
 	new_platform.global_position = Vector2(right_screen_x + HALF_PLATFORM_OFFSET, platform_row.y_position)
 	# udate info in platform row dict
 	platform_row.last_platform_tile = new_platform
-	platform_row.platform_spawning_length += 1
+	platform_row.platform_spawning_length_tiles += 1
 	# add to platform list
 	platforms.append(new_platform)
 
@@ -182,5 +181,19 @@ func new_platform_chance(platform_row) -> bool:
 	var gap_used_percentage = clamp(float((gap_px - MIN_PLATFORM_GAP_PX) / (MAX_PLATFORM_GAP_PX - MIN_PLATFORM_GAP_PX)), 0.0, 1.0)
 	# more of the gap used higher chance of starting new platform
 	if gap_used_percentage > randf():
+		return true
+	return false
+
+
+# decide to end a platform or not. chance to end should increase as length increases
+func end_platform_chance(platform_row) -> bool:
+	# get platform spawning current length
+	var platform_length = platform_row.platform_spawning_length_tiles
+	# shouldnt let platform exceed lenght on next go
+	if platform_length >= MAX_PLATFORM_SIZE_TILES + 1:
+		return true
+	# calculate how much of the max platform has been used
+	var platform_max_percentage = clamp(float(platform_length - MIN_PLATFORM_SIZE_TILES) / (MAX_PLATFORM_SIZE_TILES - MIN_PLATFORM_SIZE_TILES), 0.0, 1.0)
+	if platform_max_percentage > randf():
 		return true
 	return false
