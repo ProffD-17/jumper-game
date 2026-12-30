@@ -64,7 +64,7 @@ func _ready() -> void:
 
 
 # spawn, delete and move platforms
-func _physics_process(delta: float) -> void:
+func _process(delta: float) -> void:
 	# spawn new platform parts
 	spawn_platforms()
 	# move platforms
@@ -97,6 +97,7 @@ func spawn_platforms():
 				# spawn a new platform to start the row
 				spawn_platform_start(platform_row)
 
+
 # spawn the start of a platform in a row and update related info in platform row dict
 func spawn_platform_start(platform_row):
 	# make platfom start
@@ -119,7 +120,7 @@ func spawn_platform_middle(platform_row):
 	var new_platform = platform_middle.instantiate()
 	add_child(new_platform)
 	# position it
-	new_platform.global_position = Vector2(right_screen_x + HALF_PLATFORM_OFFSET, platform_row.y_position)
+	new_platform.global_position = Vector2(right_side_of_platform_tile_x(platform_row.last_platform_tile) + HALF_PLATFORM_OFFSET, platform_row.y_position)
 	# udate info in platform row dict
 	platform_row.last_platform_tile = new_platform
 	platform_row.platform_spawning_length_tiles += 1
@@ -133,7 +134,8 @@ func spawn_platform_end(platform_row):
 	var new_platform_end = platform_end.instantiate()
 	add_child(new_platform_end)
 	# position it
-	new_platform_end.global_position = Vector2(right_screen_x + HALF_PLATFORM_OFFSET, platform_row.y_position)
+	new_platform_end.global_position = Vector2(right_side_of_platform_tile_x(platform_row.last_platform_tile) + HALF_PLATFORM_OFFSET, platform_row.y_position)
+	print("16? " + str(new_platform_end.global_position.x - platform_row.last_platform_tile.global_position.x))
 	# update platform row dict info
 	platform_row.last_platform_tile = new_platform_end
 	platform_row.platform_spawning = false
