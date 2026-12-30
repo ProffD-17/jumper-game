@@ -1,3 +1,7 @@
+# TODO: fix spawn gaps, increase speed, fix micro gaps, add fruit ...
+
+
+
 extends Node
 
 # preload platform pieces
@@ -9,22 +13,24 @@ var platform_end = preload("res://scenes/platform_right.tscn")
 var right_screen_x
 var left_screen_x
 
-# amount of rows of plaatforms
+# amount of rows of platforms
 const PLATFORM_ROWS = 4
 
 # how wide a platfom segment is in px
 const PLATFORM_PIECE_WIDTH_PX = 16
 
 # space between platforms
-const MIN_PLATFORM_GAP_PX = PLATFORM_PIECE_WIDTH_PX * 2 # two tiles
-const MAX_PLATFORM_GAP_PX = PLATFORM_PIECE_WIDTH_PX * 25 # 25 tiles
+const MIN_PLATFORM_GAP_TILES = 3
+const MIN_PLATFORM_GAP_PX = PLATFORM_PIECE_WIDTH_PX * MIN_PLATFORM_GAP_TILES
+const MAX_PLATFORM_GAP_TILES = 25
+const MAX_PLATFORM_GAP_PX = PLATFORM_PIECE_WIDTH_PX * MAX_PLATFORM_GAP_TILES
 
 # size of platforms
 const MIN_PLATFORM_SIZE = 2
 const MAX_PLATFORM_SIZE = 10
 
 # how fast the platforms move in platform piece width(16px) per second
-const PLATFORMS_SPEED = 2
+const PLATFORMS_SPEED = 5
 
 # offset so the full platform spawns off the screen
 const HALF_PLATFORM_OFFSET = PLATFORM_PIECE_WIDTH_PX / 2.0
@@ -69,7 +75,7 @@ func _process(delta: float) -> void:
 # spawn a platform in each row if appropriate
 func spawn_platforms():
 	for platform_row in platform_rows:
-		if platform_tile_width_passed(platform_row):
+		if platform_tile_spawn_area_clear(platform_row):
 			# check if platform is already spawning
 			if platform_row.platform_spawning:
 				# descide wheather to end or continue platform
@@ -83,10 +89,11 @@ func spawn_platforms():
 			# check for null
 			elif platform_row.last_platform_tile != null:
 				# chose wheather to spawn a new platform or not and check if enough space between last platform to spawn
-				#                                      min space passed                                          |              (this calculates the distance of the right side of the last platform from the right side of the screen)               chance calculator
-				if (right_side_of_platform_tile_x(platform_row.last_platform_tile) < (right_screen_x - MIN_PLATFORM_GAP_PX)) and randi_range(right_screen_x - (right_side_of_platform_tile_x(platform_row.last_platform_tile)), MAX_PLATFORM_GAP_PX) < randi_range(MIN_PLATFORM_GAP_PX, MAX_PLATFORM_GAP_PX): # should be more likley to spawn a platform the further the last spawned platform gets:
-					# spawn a new platform
-					spawn_platform_start(platform_row)
+				# min space passed
+				if space_passed_in_row(platform_row, MIN_PLATFORM_GAP_PX):
+					if new_platform_chance(platform_row):
+						# spawn a new platform
+						spawn_platform_start(platform_row)
 			else:
 				# spawn a new platform to start the row
 				spawn_platform_start(platform_row)
@@ -142,8 +149,8 @@ func shift_platforms(delta):
 		platform.global_position.x -= PLATFORM_PIECE_WIDTH_PX * delta * PLATFORMS_SPEED
 
 
-# check if enogh room has passed since the last platform for a row
-func platform_tile_width_passed(platform_row):
+# check if enogh room has passed since the last platform for a row from the right side of the screen for a new tile to spawn
+func platform_tile_spawn_area_clear(platform_row):
 	# check its not null
 	if platform_row.last_platform_tile != null:
 		# check if a platform tile width hasnt passed
@@ -152,7 +159,28 @@ func platform_tile_width_passed(platform_row):
 	return true
 
 
+# check if space in pixels has passed since last platform in row from right side of the screen
+func space_passed_in_row(platform_row, space):
+	# check last platform isnt null
+	if platform_row.last_platform_tile != null:
+		# check if space hasnt passed
+		if right_side_of_platform_tile_x(platform_row.last_platform_tile) > right_screen_x - space:
+			return false
+	return true
+
+
 # get the x of the right side of a platform tile, must be platform tile because size is assumed as PLATFORM_PIECE_SIZE_PX
 func right_side_of_platform_tile_x(platform_tile):
 	return platform_tile.global_position.x + HALF_PLATFORM_OFFSET
-	
+
+
+# return if a new platform should be spawned in a row based chance increasing as the gap increases
+func new_platform_chance(platform_row) -> bool:
+	# get gap so far
+	var gap_px = float(right_screen_x - right_side_of_platform_tile_x(platform_row.last_platform_tile))
+	# calculate how much of the max gap has been used
+	var gap_used_percentage = clamp(float((gap_px - MIN_PLATFORM_GAP_PX) / (MAX_PLATFORM_GAP_PX - MIN_PLATFORM_GAP_PX)), 0.0, 1.0)
+	# more of the gap used higher chance of starting new platform
+	if gap_used_percentage > randf():
+		return true
+	return false
