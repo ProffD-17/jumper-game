@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://bw58jjcjpwpq4" path="res://scenes/player.tscn" id="1_yqjtg"]
 [ext_resource type="PackedScene" uid="uid://qmojurfhssue" path="res://scenes/killzone.tscn" id="2_lnu2h"]
+[ext_resource type="Script" uid="uid://dryg8m00xkaup" path="res://scenes/fruit_spawner.gd" id="4_iywne"]
 [ext_resource type="Script" uid="uid://dyoup4bke5ncn" path="res://scripts/platform_spawner.gd" id="4_lbhrr"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kl8fp"]
@@ -23,3 +24,7 @@ shape = SubResource("WorldBoundaryShape2D_kl8fp")
 
 [node name="Platforms" type="Node" parent="." unique_id=1635278360]
 script = ExtResource("4_lbhrr")
+
+[node name="Fruit" type="Node" parent="." unique_id=623168196]
+unique_name_in_owner = true
+script = ExtResource("4_iywne")

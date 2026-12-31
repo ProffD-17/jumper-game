@@ -1,13 +1,12 @@
-# TODO:add fruit, add gui, add pause button, better jump animation ...
-
-
-
 extends Node
 
 # preload platform pieces
 var platform_start = preload("res://scenes/platform_left.tscn")
 var platform_middle = preload("res://scenes/platform_middle.tscn")
 var platform_end = preload("res://scenes/platform_right.tscn")
+
+# get fruit spawning script
+@onready var fruit: Node = %Fruit
 
 # ther x values of the sides of the screen
 var right_screen_x
@@ -82,9 +81,12 @@ func _process(delta: float) -> void:
 # spawn a platform in each row if appropriate
 func spawn_platforms():
 	for platform_row in platform_rows:
+		# track if a platform has been spawned for this row this time the function is called
+		var platform_spawned: bool = false
 		if platform_tile_spawn_area_clear(platform_row):
 			# check if platform is already spawning
 			if platform_row.platform_spawning:
+				platform_spawned = true
 				# descide wheather to end or continue platform
 				if end_platform_chance(platform_row): # this should make there be a higher chance of the platform ending as the size increases
 					# end platform
@@ -101,9 +103,14 @@ func spawn_platforms():
 					if new_platform_chance(platform_row):
 						# spawn a new platform
 						spawn_platform_start(platform_row)
+						platform_spawned = true
 			else:
 				# spawn a new platform to start the row
 				spawn_platform_start(platform_row)
+				platform_spawned = true
+		if platform_spawned:
+			# spawn fruit as well
+			fruit.spawn_fruit(platform_row.last_platform_tile)
 
 
 # spawn the start of a platform in a row and update related info in platform row dict

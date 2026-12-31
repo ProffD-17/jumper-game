@@ -1,3 +1,6 @@
+# TODO:add fruit, add gui, add pause button, better jump animation ...
+
+
 extends Node
 # this scene manages the games global variables and functions
 
