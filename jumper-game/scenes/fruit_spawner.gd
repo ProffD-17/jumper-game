@@ -3,12 +3,13 @@ extends Node
 # preload fruit
 var apple_scene = preload("res://scenes/fruit/apple.tscn")
 
-var fruit = [apple_scene]
+# store all of the preloaded fruit scenes to chose from
+var fruit_scenes = [apple_scene]
 
 # spawn a fruit on a platform tile
 func spawn_fruit(platform_tile):
 	# pick a random fruit
-	var fruit_scene = fruit[randi_range(0, fruit.size() - 1)]
+	var fruit_scene = fruit_scenes[randi_range(0, fruit_scenes.size() - 1)]
 	# add to game
 	var new_fruit = fruit_scene.instantiate()
 	add_child(new_fruit)
@@ -21,3 +22,18 @@ func spawn_fruit(platform_tile):
 	# position it on platform
 	var fruit_height_offset = - (platform_size.y / 2 + fruit_size.y / 2)
 	new_fruit.global_position = platform_tile.global_position + Vector2(0, fruit_height_offset)
+
+
+
+# move all the fruit to the left
+func shift_fruit(delta = null):
+	# get children gets the fruit spawned in the game because the script is on the fruit node
+	var fruits = get_children()
+	# do one pixel at a time when loading game
+	if GameManager.game_loading:
+		for fruit in fruits:
+			fruit.global_position.x -= 1
+	else:
+		# shift fruit normaly
+		for fruit in fruits:
+			fruit.global_position.x -= delta * GameManager.GAME_SPEED

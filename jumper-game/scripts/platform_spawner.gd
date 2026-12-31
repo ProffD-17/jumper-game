@@ -15,24 +15,20 @@ var left_screen_x
 # amount of rows of platforms
 const PLATFORM_ROWS = 4
 
-# how wide a platfom segment is in px
-const PLATFORM_PIECE_WIDTH_PX = 16
+
 
 # space between platforms
 const MIN_PLATFORM_GAP_TILES = 3
-const MIN_PLATFORM_GAP_PX = PLATFORM_PIECE_WIDTH_PX * MIN_PLATFORM_GAP_TILES
+var MIN_PLATFORM_GAP_PX = GameManager.PLATFORM_PIECE_WIDTH_PX * MIN_PLATFORM_GAP_TILES
 const MAX_PLATFORM_GAP_TILES = 25
-const MAX_PLATFORM_GAP_PX = PLATFORM_PIECE_WIDTH_PX * MAX_PLATFORM_GAP_TILES
+var MAX_PLATFORM_GAP_PX = GameManager.PLATFORM_PIECE_WIDTH_PX * MAX_PLATFORM_GAP_TILES
 
 # size of platforms
 const MIN_PLATFORM_SIZE_TILES = 4
 const MAX_PLATFORM_SIZE_TILES = 15
 
-# how fast the platforms move in platform piece width(16px) per second
-const PLATFORMS_SPEED = 8
-
 # offset so the full platform spawns off the screen
-const HALF_PLATFORM_OFFSET = PLATFORM_PIECE_WIDTH_PX / 2.0
+var HALF_PLATFORM_OFFSET = GameManager.PLATFORM_PIECE_WIDTH_PX / 2.0
 
 # list of all the platfoms
 var platforms = []
@@ -65,17 +61,20 @@ func _ready() -> void:
 		for i in range(camera_size.x):
 			spawn_platforms()
 			shift_platforms()
+			fruit.shift_fruit()
 		GameManager.game_loading = false
 	else:
 		print("called ready in platform spawner but game loading is false")
 
 
-# spawn, delete and move platforms
+# this is the process for the whole game
 func _process(delta: float) -> void:
 	# spawn new platform parts
 	spawn_platforms()
 	# move platforms
 	shift_platforms(delta)
+	# move fruit
+	fruit.shift_fruit(delta)
 
 
 # spawn a platform in each row if appropriate
@@ -158,7 +157,7 @@ func spawn_platform_end(platform_row):
 	platforms.append(new_platform_end)
 
 
-# move all the platforms to the left by one platform size
+# move all the platforms to the left
 func shift_platforms(delta = null):
 	# do one pixel at a time when loading game
 	if GameManager.game_loading:
@@ -167,7 +166,7 @@ func shift_platforms(delta = null):
 	else:
 		# shift platforms normaly
 		for platform in platforms:
-			platform.global_position.x -= PLATFORM_PIECE_WIDTH_PX * delta * PLATFORMS_SPEED
+			platform.global_position.x -= delta * GameManager.GAME_SPEED
 
 
 # check if enogh room has passed since the last platform for a row from the right side of the screen for a new tile to spawn

@@ -1,8 +1,14 @@
-# TODO:add fruit, add gui, add pause button, better jump animation ...
-
+# TODO:add fruit, add gui, add pause button, better jump animation, add deleting platfoms ...
 
 extends Node
 # this scene manages the games global variables and functions
+
+
+# how wide a platfom segment is in px
+const PLATFORM_PIECE_WIDTH_PX = 16
+
+# how fast the platforms and fruit move in px/s
+const GAME_SPEED = 128
 
 var game_loading = true
 
