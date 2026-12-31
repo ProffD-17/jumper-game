@@ -3,17 +3,22 @@ extends Node
 # store all of the preloaded fruit scenes to chose from
 var fruit_scenes = []
 
+# chance of a fruit spawing on a platform
+const FRUIT_CHANCE = 0.7
+
+# -- ADD HERE TO ADD NEW FRUIT ----------------------
 # preload fruit scenes
 var orange_scene = preload("res://scenes/fruit/orange.tscn")
 var apple_scene = preload("res://scenes/fruit/apple.tscn")
-
-# chance of a fruit spawing on a platform
-const FRUIT_CHANCE = 0.7
+var banana_scene = preload("res://scenes/fruit/banana.tscn")
 
 func _ready() -> void:
 	# add fruit scenes to list
 	fruit_scenes.append(apple_scene)
 	fruit_scenes.append(orange_scene)
+	fruit_scenes.append(banana_scene)
+# ---------------------------------------------------
+
 
 # spawn a fruit on a platform tile
 func spawn_fruit(platform_tile):

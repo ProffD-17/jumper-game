@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://jr115jytocif"]
+
+[ext_resource type="PackedScene" uid="uid://54lg1bklvwum" path="res://scenes/fruit/fruit.tscn" id="1_kfnx2"]
+[ext_resource type="Texture2D" uid="uid://b5o4xl0ty433b" path="res://assets/sprites/fruit/banana.png" id="2_ws3uk"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_luid3"]
+radius = 5.5
+height = 16.0
+
+[node name="Banana" type="Node2D" unique_id=223572883]
+
+[node name="Fruit" parent="." unique_id=1472928993 instance=ExtResource("1_kfnx2")]
+
+[node name="Sprite2D" type="Sprite2D" parent="Fruit" unique_id=1415156877]
+texture = ExtResource("2_ws3uk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fruit" unique_id=1084422774]
+position = Vector2(-1.5, 0)
+shape = SubResource("CapsuleShape2D_luid3")
