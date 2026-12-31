@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bvup41vu0p1co"
+path="res://.godot/imported/beep_robot.ogg-a155250ef256adb7123355494c9800a6.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/game/beep_robot.ogg"
+dest_files=["res://.godot/imported/beep_robot.ogg-a155250ef256adb7123355494c9800a6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

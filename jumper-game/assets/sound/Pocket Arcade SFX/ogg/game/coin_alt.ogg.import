@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cbeheiow1qtwv"
+path="res://.godot/imported/coin_alt.ogg-6406306cea27988fea64eda4e602a2cc.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/game/coin_alt.ogg"
+dest_files=["res://.godot/imported/coin_alt.ogg-6406306cea27988fea64eda4e602a2cc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

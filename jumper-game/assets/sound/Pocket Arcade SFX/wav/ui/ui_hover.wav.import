@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://blhc3vynxpfpt"
+path="res://.godot/imported/ui_hover.wav-6ea7f5db4af6a874a157cb6d99cbb0f5.sample"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/wav/ui/ui_hover.wav"
+dest_files=["res://.godot/imported/ui_hover.wav-6ea7f5db4af6a874a157cb6d99cbb0f5.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

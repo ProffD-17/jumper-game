@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b2th33mmo1a7t"
+path="res://.godot/imported/powerdown.ogg-53819751ae63869cb4d6293a50dd4509.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/game/powerdown.ogg"
+dest_files=["res://.godot/imported/powerdown.ogg-53819751ae63869cb4d6293a50dd4509.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

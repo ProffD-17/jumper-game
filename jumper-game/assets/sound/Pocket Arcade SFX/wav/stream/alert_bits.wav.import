@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://fiard8y0fu1x"
+path="res://.godot/imported/alert_bits.wav-3c6b99c766a550d040d5a5dc0eea62d2.sample"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/wav/stream/alert_bits.wav"
+dest_files=["res://.godot/imported/alert_bits.wav-3c6b99c766a550d040d5a5dc0eea62d2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

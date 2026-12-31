@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ck6ex0qiu6ua4"
+path="res://.godot/imported/jump.wav-0806121f02149837839f73f0994ac72c.sample"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/wav/game/jump.wav"
+dest_files=["res://.godot/imported/jump.wav-0806121f02149837839f73f0994ac72c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

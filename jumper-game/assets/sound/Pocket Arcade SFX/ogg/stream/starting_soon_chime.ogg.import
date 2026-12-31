@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cp7oyokrrsy72"
+path="res://.godot/imported/starting_soon_chime.ogg-4295d8d0881f0791e54835db5e162516.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/stream/starting_soon_chime.ogg"
+dest_files=["res://.godot/imported/starting_soon_chime.ogg-4295d8d0881f0791e54835db5e162516.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

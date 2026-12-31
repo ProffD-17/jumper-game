@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dqwq4baku8bpy"
+path="res://.godot/imported/ui_unlock.ogg-201d4ec671239b0aff39902acf21b5fb.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/ui/ui_unlock.ogg"
+dest_files=["res://.godot/imported/ui_unlock.ogg-201d4ec671239b0aff39902acf21b5fb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

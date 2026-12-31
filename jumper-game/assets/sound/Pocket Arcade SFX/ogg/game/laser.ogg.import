@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dy1xurn0444nc"
+path="res://.godot/imported/laser.ogg-c58cd81739ce9a3838164766612649bb.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/game/laser.ogg"
+dest_files=["res://.godot/imported/laser.ogg-c58cd81739ce9a3838164766612649bb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

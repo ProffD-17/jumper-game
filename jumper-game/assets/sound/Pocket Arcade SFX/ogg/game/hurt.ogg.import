@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bsocd6mxlwnrb"
+path="res://.godot/imported/hurt.ogg-ee3ec7c15e6f84f588549739954a723f.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/game/hurt.ogg"
+dest_files=["res://.godot/imported/hurt.ogg-ee3ec7c15e6f84f588549739954a723f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

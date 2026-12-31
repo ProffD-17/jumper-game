@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://y3itu3of1diq"
+path="res://.godot/imported/ui_close_menu.wav-d365415452ec6312d32f561905c95246.sample"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/wav/ui/ui_close_menu.wav"
+dest_files=["res://.godot/imported/ui_close_menu.wav-d365415452ec6312d32f561905c95246.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

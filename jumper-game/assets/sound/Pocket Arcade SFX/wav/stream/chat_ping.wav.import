@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://o1lu10u843j3"
+path="res://.godot/imported/chat_ping.wav-fbb3ff0d92025deaded4d610f2cf6c75.sample"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/wav/stream/chat_ping.wav"
+dest_files=["res://.godot/imported/chat_ping.wav-fbb3ff0d92025deaded4d610f2cf6c75.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://beb0gte8nevht"
+path="res://.godot/imported/sad_trombone.wav-1d7b86c953aea41a7b54066ffbcee854.sample"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/wav/stream/sad_trombone.wav"
+dest_files=["res://.godot/imported/sad_trombone.wav-1d7b86c953aea41a7b54066ffbcee854.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

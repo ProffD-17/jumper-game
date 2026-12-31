@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b462rcj26g5te"
+path="res://.godot/imported/drumroll.wav-c72bef389c01ff9c3079cb81941e96f2.sample"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/wav/stream/drumroll.wav"
+dest_files=["res://.godot/imported/drumroll.wav-c72bef389c01ff9c3079cb81941e96f2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://i5esg6w7w1d7"
+path="res://.godot/imported/bounce.wav-53b0cc323a5c1c6754135fcc2cf02b53.sample"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/wav/game/bounce.wav"
+dest_files=["res://.godot/imported/bounce.wav-53b0cc323a5c1c6754135fcc2cf02b53.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

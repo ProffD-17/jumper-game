@@ -1,0 +1,13 @@
+Pocket Arcade SFX
+License: CC0 1.0 Universal (public domain dedication)
+
+You can use these sounds in anything: commercial or free games, apps,
+videos, streams and stream alerts. No credit is required, though a
+mention is always appreciated.
+
+The one thing you can't do is resell or redistribute the pack itself
+as a standalone sound pack.
+
+All sounds were synthesized from scratch with code. No samples or
+recordings from anyone else were used.
+https://creativecommons.org/publicdomain/zero/1.0/

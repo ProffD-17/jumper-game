@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dkes32dxbogdg"
+path="res://.godot/imported/ui_whoosh.ogg-7c69e42cc28df8783607a1ee08c07d6b.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/ui/ui_whoosh.ogg"
+dest_files=["res://.godot/imported/ui_whoosh.ogg-7c69e42cc28df8783607a1ee08c07d6b.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bv4rbwbv4urwh"
+path="res://.godot/imported/ui_countdown_go.wav-8b20b872bb3ab1d5eb67d8a19c102c79.sample"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/wav/ui/ui_countdown_go.wav"
+dest_files=["res://.godot/imported/ui_countdown_go.wav-8b20b872bb3ab1d5eb67d8a19c102c79.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

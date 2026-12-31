@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ca5tqisdnrvnv"
+path="res://.godot/imported/game_over.ogg-677ba0f2c56fb4ede042be29fc1fbf38.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/game/game_over.ogg"
+dest_files=["res://.godot/imported/game_over.ogg-677ba0f2c56fb4ede042be29fc1fbf38.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

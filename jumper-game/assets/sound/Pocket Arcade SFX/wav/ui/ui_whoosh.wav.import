@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://hc7om5igtrci"
+path="res://.godot/imported/ui_whoosh.wav-6c6485c530c0be1452e82097c36b955e.sample"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/wav/ui/ui_whoosh.wav"
+dest_files=["res://.godot/imported/ui_whoosh.wav-6c6485c530c0be1452e82097c36b955e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

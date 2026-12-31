@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://wg0cnctwxsra"
+path="res://.godot/imported/enemy_die.ogg-b1108d843864db9e026cacc89e97c0cc.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/game/enemy_die.ogg"
+dest_files=["res://.godot/imported/enemy_die.ogg-b1108d843864db9e026cacc89e97c0cc.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

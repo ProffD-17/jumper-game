@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c6rdkv3b3pxyf"
+path="res://.godot/imported/ui_cancel.wav-ff070cbf1dd2279eba3ce8cee99889f7.sample"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/wav/ui/ui_cancel.wav"
+dest_files=["res://.godot/imported/ui_cancel.wav-ff070cbf1dd2279eba3ce8cee99889f7.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

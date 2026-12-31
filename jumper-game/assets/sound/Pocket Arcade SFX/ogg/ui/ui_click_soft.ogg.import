@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ck7xaljlvqjor"
+path="res://.godot/imported/ui_click_soft.ogg-69cc779b23d8df23ad2ee1139b2af004.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/ui/ui_click_soft.ogg"
+dest_files=["res://.godot/imported/ui_click_soft.ogg-69cc779b23d8df23ad2ee1139b2af004.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

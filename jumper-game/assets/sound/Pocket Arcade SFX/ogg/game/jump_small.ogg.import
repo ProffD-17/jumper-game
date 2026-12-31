@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c11ul47du8kag"
+path="res://.godot/imported/jump_small.ogg-2da400c68f9723201b18388d9211d756.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/game/jump_small.ogg"
+dest_files=["res://.godot/imported/jump_small.ogg-2da400c68f9723201b18388d9211d756.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

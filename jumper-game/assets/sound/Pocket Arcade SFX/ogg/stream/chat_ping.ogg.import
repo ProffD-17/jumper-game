@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dn1lg65nbbqub"
+path="res://.godot/imported/chat_ping.ogg-96465adf0a93ce344c08605809d1e365.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/stream/chat_ping.ogg"
+dest_files=["res://.godot/imported/chat_ping.ogg-96465adf0a93ce344c08605809d1e365.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

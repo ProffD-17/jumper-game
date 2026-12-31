@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://3i3h6qobw75l"
+path="res://.godot/imported/dash.ogg-2622b11772df07a2ef2d5a7f6f70d5fe.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/game/dash.ogg"
+dest_files=["res://.godot/imported/dash.ogg-2622b11772df07a2ef2d5a7f6f70d5fe.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

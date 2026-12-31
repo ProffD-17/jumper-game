@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://osnn6qk10b2q"
+path="res://.godot/imported/footstep_1.ogg-fcba9021974464f4b0f2b225f6aa5b99.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/game/footstep_1.ogg"
+dest_files=["res://.godot/imported/footstep_1.ogg-fcba9021974464f4b0f2b225f6aa5b99.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

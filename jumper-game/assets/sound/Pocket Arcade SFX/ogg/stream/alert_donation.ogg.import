@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bv1fe2i4838ds"
+path="res://.godot/imported/alert_donation.ogg-b2a86e66e8f9b9d974378e5f208d1a15.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/sound/Pocket Arcade SFX/ogg/stream/alert_donation.ogg"
+dest_files=["res://.godot/imported/alert_donation.ogg-b2a86e66e8f9b9d974378e5f208d1a15.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
