@@ -1,15 +1,25 @@
 extends Node
 
-# preload fruit
+# store all of the preloaded fruit scenes to chose from
+var fruit_scenes = []
+
+# preload fruit scenes
+var orange_scene = preload("res://scenes/fruit/orange.tscn")
 var apple_scene = preload("res://scenes/fruit/apple.tscn")
 
-# store all of the preloaded fruit scenes to chose from
-var fruit_scenes = [apple_scene]
+func _ready() -> void:
+	# add fruit scenes to list
+	fruit_scenes.append(apple_scene)
+	fruit_scenes.append(orange_scene)
 
 # spawn a fruit on a platform tile
 func spawn_fruit(platform_tile):
+	# make sure fruit scenes are in fruit scenes list
+	var last_index = fruit_scenes.size() - 1
+	if last_index < 0:
+		_ready()
 	# pick a random fruit
-	var fruit_scene = fruit_scenes[randi_range(0, fruit_scenes.size() - 1)]
+	var fruit_scene = fruit_scenes[randi_range(0, last_index)]
 	# add to game
 	var new_fruit = fruit_scene.instantiate()
 	add_child(new_fruit)
@@ -17,7 +27,7 @@ func spawn_fruit(platform_tile):
 	var platform_sprite = platform_tile.get_node("Sprite2D")
 	var platform_size = platform_sprite.texture.get_size() * platform_sprite.scale
 	# get fruits size
-	var fruit_spirte = new_fruit.get_node("Sprite2D")
+	var fruit_spirte = new_fruit.get_node("Fruit/Sprite2D")
 	var fruit_size = fruit_spirte.texture.get_size() * fruit_spirte.scale
 	# position it on platform
 	var fruit_height_offset = - (platform_size.y / 2 + fruit_size.y / 2)

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://chltlpiccgx2p"]
+
+[ext_resource type="PackedScene" uid="uid://54lg1bklvwum" path="res://scenes/fruit/fruit.tscn" id="1_t0sau"]
+[ext_resource type="Texture2D" uid="uid://cm4f5hxl8q3wg" path="res://assets/sprites/fruit/orange.png" id="2_rgero"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8dhp8"]
+radius = 8.0
+
+[node name="Orange" type="Node2D" unique_id=2090706689]
+
+[node name="Fruit" parent="." unique_id=1472928993 instance=ExtResource("1_t0sau")]
+
+[node name="Sprite2D" type="Sprite2D" parent="Fruit" unique_id=2072145693]
+texture = ExtResource("2_rgero")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fruit" unique_id=337271579]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_8dhp8")

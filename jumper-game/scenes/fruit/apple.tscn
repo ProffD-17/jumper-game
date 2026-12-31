@@ -1,128 +1,17 @@
-[gd_scene format=3 uid="uid://54lg1bklvwum"]
+[gd_scene format=3 uid="uid://df325pry8fnou"]
 
-[ext_resource type="Script" uid="uid://bh4fcxsfbgbsj" path="res://scenes/fruit/fruit.gd" id="1_8dhp8"]
-[ext_resource type="Texture2D" uid="uid://b5bsbwngrhisv" path="res://assets/sprites/fruit/apple.png" id="1_yxtda"]
-[ext_resource type="AudioStream" uid="uid://bxd5e8f4cv0ay" path="res://assets/sound/Pocket Arcade SFX/wav/game/coin.wav" id="3_tglsb"]
+[ext_resource type="PackedScene" uid="uid://54lg1bklvwum" path="res://scenes/fruit/fruit.tscn" id="1_8dhp8"]
+[ext_resource type="Texture2D" uid="uid://b6ug75h5yn3gi" path="res://assets/sprites/fruit/apple.png" id="1_yxtda"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_qhqgy"]
-radius = 7.0
+[sub_resource type="CircleShape2D" id="CircleShape2D_51tup"]
+radius = 8.0
 
-[sub_resource type="Animation" id="Animation_tglsb"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("CollisionShape2D:disabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("CollectSound:playing")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
+[node name="Apple" type="Node2D" unique_id=815255852]
 
-[sub_resource type="Animation" id="Animation_wwcad"]
-resource_name = "pickup"
-length = 0.4
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:visible")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("CollisionShape2D:disabled")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/2/type = "value"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("CollectSound:playing")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [true]
-}
-tracks/3/type = "method"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath(".")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
-"times": PackedFloat32Array(0.4),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [],
-"method": &"queue_free"
-}]
-}
+[node name="Fruit" parent="." unique_id=1472928993 instance=ExtResource("1_8dhp8")]
 
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_4c68o"]
-_data = {
-&"RESET": SubResource("Animation_tglsb"),
-&"pickup": SubResource("Animation_wwcad")
-}
-
-[node name="Apple" type="Area2D" unique_id=1472928993]
-collision_layer = 0
-collision_mask = 2
-script = ExtResource("1_8dhp8")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=100166855]
+[node name="Sprite2D" type="Sprite2D" parent="Fruit" unique_id=324860131]
 texture = ExtResource("1_yxtda")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=707371626]
-position = Vector2(0, 1)
-shape = SubResource("CircleShape2D_qhqgy")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=687697401]
-libraries/ = SubResource("AnimationLibrary_4c68o")
-
-[node name="CollectSound" type="AudioStreamPlayer" parent="." unique_id=131787653]
-stream = ExtResource("3_tglsb")
-bus = &"SFX"
-
-[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fruit" unique_id=1891860387]
+shape = SubResource("CircleShape2D_51tup")

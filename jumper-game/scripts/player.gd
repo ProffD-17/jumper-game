@@ -28,12 +28,10 @@ func _physics_process(delta: float) -> void:
 # remove the player from the game
 func kill():
 	queue_free()
-	print("you died")
 	GameManager.restart_game()
 
 
 # triggered when a player collects a fruit
 func fruit_collected():
-	print("fruit collected")
 	# update score
 	pass
