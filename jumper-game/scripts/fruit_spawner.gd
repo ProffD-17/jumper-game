@@ -7,6 +7,9 @@ var fruit_scenes = []
 var orange_scene = preload("res://scenes/fruit/orange.tscn")
 var apple_scene = preload("res://scenes/fruit/apple.tscn")
 
+# chance of a fruit spawing on a platform
+const FRUIT_CHANCE = 0.7
+
 func _ready() -> void:
 	# add fruit scenes to list
 	fruit_scenes.append(apple_scene)
@@ -14,6 +17,10 @@ func _ready() -> void:
 
 # spawn a fruit on a platform tile
 func spawn_fruit(platform_tile):
+	# choose wheather to spawn a fruit or not
+	if randf() > FRUIT_CHANCE:
+		# dont spawn a fruit
+		return
 	# make sure fruit scenes are in fruit scenes list
 	var last_index = fruit_scenes.size() - 1
 	if last_index < 0:
