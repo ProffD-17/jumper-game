@@ -29,3 +29,15 @@ offset_bottom = 31.0
 scale = Vector2(5, 5)
 texture_normal = SubResource("AtlasTexture_xlq6p")
 texture_pressed = SubResource("AtlasTexture_nt7q6")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=543474067]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -233.0
+offset_top = 15.0
+offset_right = -17.999023
+offset_bottom = 93.0
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 64
+text = "Score: 0"
