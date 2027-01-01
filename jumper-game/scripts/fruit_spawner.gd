@@ -13,6 +13,7 @@ var apple_scene = preload("res://scenes/fruit/apple.tscn")
 var banana_scene = preload("res://scenes/fruit/banana.tscn")
 var aubergine_scene = preload("res://scenes/fruit/aubergine.tscn")
 var pear_scene = preload("res://scenes/fruit/pear.tscn")
+var peach_scene = preload("res://scenes/fruit/peach.tscn")
 
 func _ready() -> void:
 	# add fruit scenes to list
@@ -21,6 +22,7 @@ func _ready() -> void:
 	fruit_scenes.append(banana_scene)
 	fruit_scenes.append(aubergine_scene)
 	fruit_scenes.append(pear_scene)
+	fruit_scenes.append(peach_scene)
 # ---------------------------------------------------
 
 
@@ -50,7 +52,6 @@ func spawn_fruit(platform_tile):
 	new_fruit.global_position = platform_tile.global_position + Vector2(0, fruit_height_offset)
 
 
-
 # move all the fruit to the left
 func shift_fruit(delta = null):
 	# get children gets the fruit spawned in the game because the script is on the fruit node
@@ -62,4 +63,17 @@ func shift_fruit(delta = null):
 	else:
 		# shift fruit normaly
 		for fruit in fruits:
+			# skip fruits that are being collected
+			if fruit.is_queued_for_deletion():
+				continue
 			fruit.global_position.x -= delta * GameManager.GAME_SPEED
+			if right_x_of_fruit(fruit) < GameManager.right_screen_x:
+				# delete fruit
+				pass
+
+
+# get the x cord of a fruit scene on the right side
+func right_x_of_fruit(fruit_scene):
+	var sprite = fruit_scene.get_node("Fruit/Sprite2D")
+	var sprite_size = sprite.get_rect().size
+	return fruit_scene.global_position.x + sprite_size.x / 2

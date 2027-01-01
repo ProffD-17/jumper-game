@@ -6,16 +6,10 @@ var platform_middle = preload("res://scenes/platform_middle.tscn")
 var platform_end = preload("res://scenes/platform_right.tscn")
 
 # get fruit spawning script
-@onready var fruit: Node = %Fruit
-
-# ther x values of the sides of the screen
-var right_screen_x
-var left_screen_x
+@onready var fruit: Node = get_parent().get_node("Fruit")
 
 # amount of rows of platforms
 const PLATFORM_ROWS = 4
-
-
 
 # space between platforms
 const MIN_PLATFORM_GAP_TILES = 3
@@ -35,47 +29,19 @@ var platforms = []
 
 # initialise platform rows dict
 var platform_rows = []
-func init_platform_rows_dict(camera_size):
+func init_platform_rows_dict():
 	for platform_number in range(1, PLATFORM_ROWS + 1):
 		platform_rows.append({
 			"row_number": platform_number,
 			"last_platform_tile": null,
 			"platform_spawning": false,
 			"platform_spawning_length_tiles": 0,
-			"y_position": ((camera_size.y / PLATFORM_ROWS) * platform_number) - (camera_size.y / (PLATFORM_ROWS * 2)) - (camera_size.y / 2)  # calculate platform rows (the rows the platforms will spawn in)
+			"y_position": ((GameManager.camera_size.y / PLATFORM_ROWS) * platform_number) - (GameManager.camera_size.y / (PLATFORM_ROWS * 2)) - (GameManager.camera_size.y / 2)  # calculate platform rows (the rows the platforms will spawn in)
 		})
 
-
-
 func _ready() -> void:
-	# get sides of the screen x position
-	var camera = get_viewport().get_camera_2d()
-	var camera_size = get_viewport().get_visible_rect().size / camera.zoom
-	var camera_position = camera.global_position
-	right_screen_x = camera_position.x + camera_size.x / 2
-	left_screen_x = camera_position.x - camera_size.x / 2
-	init_platform_rows_dict(camera_size)
+	init_platform_rows_dict()
 	
-	# make screen fill with platforms to start
-	if GameManager.game_loading:
-		for i in range(camera_size.x):
-			spawn_platforms()
-			shift_platforms()
-			fruit.shift_fruit()
-		GameManager.game_loading = false
-	else:
-		print("called ready in platform spawner but game loading is false")
-
-
-# this is the process for the whole game
-func _process(delta: float) -> void:
-	# spawn new platform parts
-	spawn_platforms()
-	# move platforms
-	shift_platforms(delta)
-	# move fruit
-	fruit.shift_fruit(delta)
-
 
 # spawn a platform in each row if appropriate
 func spawn_platforms():
@@ -119,7 +85,7 @@ func spawn_platform_start(platform_row):
 	# add it to the game
 	add_child(new_platform_start)
 	# position it
-	new_platform_start.global_position = Vector2(right_screen_x + HALF_PLATFORM_OFFSET, platform_row.y_position)
+	new_platform_start.global_position = Vector2(GameManager.right_screen_x + HALF_PLATFORM_OFFSET, platform_row.y_position)
 	# update info in platform row dict
 	platform_row.last_platform_tile = new_platform_start
 	platform_row.platform_spawning = true
@@ -168,7 +134,7 @@ func shift_platforms(delta=null):
 		for platform in platforms:
 			platform.global_position.x -= delta * GameManager.GAME_SPEED
 			# remove platform if it exits the screen
-			if right_side_of_platform_tile_x(platform) < left_screen_x:
+			if right_side_of_platform_tile_x(platform) < GameManager.left_screen_x:
 				# remove from platforms list
 				platforms.erase(platform)
 				# remove from game
@@ -180,7 +146,7 @@ func platform_tile_spawn_area_clear(platform_row):
 	# check its not null
 	if platform_row.last_platform_tile != null:
 		# check if a platform tile width hasnt passed
-		if right_side_of_platform_tile_x(platform_row.last_platform_tile) > right_screen_x:
+		if right_side_of_platform_tile_x(platform_row.last_platform_tile) > GameManager.right_screen_x:
 			return false
 	return true
 
@@ -190,7 +156,7 @@ func space_passed_in_row(platform_row, space):
 	# check last platform isnt null
 	if platform_row.last_platform_tile != null:
 		# check if space hasnt passed
-		if right_side_of_platform_tile_x(platform_row.last_platform_tile) > right_screen_x - space:
+		if right_side_of_platform_tile_x(platform_row.last_platform_tile) > GameManager.right_screen_x - space:
 			return false
 	return true
 
@@ -208,7 +174,7 @@ func left_side_of_platform_tile_x(platform_tile):
 # return if a new platfoprm should be spawned in a row based chance increasing as the gap increases
 func new_platform_chance(platform_row) -> bool:
 	# get gap so far
-	var gap_px = float(right_screen_x - right_side_of_platform_tile_x(platform_row.last_platform_tile))
+	var gap_px = float(GameManager.right_screen_x - right_side_of_platform_tile_x(platform_row.last_platform_tile))
 	# calculate how much of the max gap has been used
 	var gap_used_percentage = clamp(float((gap_px - MIN_PLATFORM_GAP_PX) / (MAX_PLATFORM_GAP_PX - MIN_PLATFORM_GAP_PX)), 0.0, 1.0)
 	# more of the gap used higher chance of starting new platform
