@@ -3,6 +3,8 @@
 extends Node
 # this scene manages the games global variables and functions
 
+# track player score
+var player_score: int = 0
 
 # how wide a platfom segment is in px
 const PLATFORM_PIECE_WIDTH_PX = 16
