@@ -158,7 +158,7 @@ func spawn_platform_end(platform_row):
 
 
 # move all the platforms to the left
-func shift_platforms(delta = null):
+func shift_platforms(delta=null):
 	# do one pixel at a time when loading game
 	if GameManager.game_loading:
 		for platform in platforms:
@@ -167,6 +167,12 @@ func shift_platforms(delta = null):
 		# shift platforms normaly
 		for platform in platforms:
 			platform.global_position.x -= delta * GameManager.GAME_SPEED
+			# remove platform if it exits the screen
+			if right_side_of_platform_tile_x(platform) < left_screen_x:
+				# remove from platforms list
+				platforms.erase(platform)
+				# remove from game
+				platform.queue_free()
 
 
 # check if enogh room has passed since the last platform for a row from the right side of the screen for a new tile to spawn
@@ -192,6 +198,11 @@ func space_passed_in_row(platform_row, space):
 # get the x of the right side of a platform tile, must be platform tile because size is assumed as PLATFORM_PIECE_SIZE_PX
 func right_side_of_platform_tile_x(platform_tile):
 	return platform_tile.global_position.x + HALF_PLATFORM_OFFSET
+
+
+# get the x of the left side of a platform tile, must be platform tile because size is assumed as PLATFORM_PIECE_SIZE_PX
+func left_side_of_platform_tile_x(platform_tile):
+	return platform_tile.global_position.x - HALF_PLATFORM_OFFSET
 
 
 # return if a new platfoprm should be spawned in a row based chance increasing as the gap increases
