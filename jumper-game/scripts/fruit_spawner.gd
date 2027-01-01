@@ -12,6 +12,7 @@ var orange_scene = preload("res://scenes/fruit/orange.tscn")
 var apple_scene = preload("res://scenes/fruit/apple.tscn")
 var banana_scene = preload("res://scenes/fruit/banana.tscn")
 var aubergine_scene = preload("res://scenes/fruit/aubergine.tscn")
+var pear_scene = preload("res://scenes/fruit/pear.tscn")
 
 func _ready() -> void:
 	# add fruit scenes to list
@@ -19,6 +20,7 @@ func _ready() -> void:
 	fruit_scenes.append(orange_scene)
 	fruit_scenes.append(banana_scene)
 	fruit_scenes.append(aubergine_scene)
+	fruit_scenes.append(pear_scene)
 # ---------------------------------------------------
 
 
