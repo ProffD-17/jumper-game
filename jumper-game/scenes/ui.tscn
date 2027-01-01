@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dcnw8ldpluauf"]
+
+[ext_resource type="Texture2D" uid="uid://bi7513tjliojw" path="res://assets/sprites/pause_button.png" id="1_nt7q6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xlq6p"]
+atlas = ExtResource("1_nt7q6")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nt7q6"]
+atlas = ExtResource("1_nt7q6")
+region = Rect2(0, 16, 16, 16)
+margin = Rect2(0, -0.04, 0, 0)
+
+[node name="UI" type="Control" unique_id=1473854068]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2078686549]
+
+[node name="TextureButton" type="TextureButton" parent="CanvasLayer" unique_id=1150703256]
+offset_left = 15.0
+offset_top = 15.0
+offset_right = 31.0
+offset_bottom = 31.0
+scale = Vector2(5, 5)
+texture_normal = SubResource("AtlasTexture_xlq6p")
+texture_pressed = SubResource("AtlasTexture_nt7q6")
