@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://lumttlwo0rk1"]
+
+[ext_resource type="PackedScene" uid="uid://54lg1bklvwum" path="res://scenes/fruit/fruit.tscn" id="1_087h8"]
+[ext_resource type="Texture2D" uid="uid://bxkblt2jdhavq" path="res://assets/sprites/fruit/aubergine.png" id="2_wjtey"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_b60iw"]
+radius = 4.227761
+height = 21.257145
+
+[node name="aubergine" type="Node2D" unique_id=1109061543]
+
+[node name="Fruit" parent="." unique_id=1472928993 instance=ExtResource("1_087h8")]
+
+[node name="Sprite2D" type="Sprite2D" parent="Fruit" unique_id=1896176742]
+texture = ExtResource("2_wjtey")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fruit" unique_id=1697112158]
+position = Vector2(1, -1)
+rotation = 0.86917394
+shape = SubResource("CapsuleShape2D_b60iw")
