@@ -5,9 +5,6 @@ var platform_start = preload("res://scenes/platform_left.tscn")
 var platform_middle = preload("res://scenes/platform_middle.tscn")
 var platform_end = preload("res://scenes/platform_right.tscn")
 
-# get fruit spawning script
-@onready var fruit: Node = get_parent().get_node("Fruit")
-
 # amount of rows of platforms
 const PLATFORM_ROWS = 4
 
@@ -30,6 +27,9 @@ var platforms = []
 # initialise platform rows dict
 var platform_rows = []
 func init_platform_rows_dict():
+	# stop unwanted calls
+	if not platform_rows.is_empty():
+		return
 	for platform_number in range(1, PLATFORM_ROWS + 1):
 		platform_rows.append({
 			"row_number": platform_number,
@@ -45,6 +45,9 @@ func _ready() -> void:
 
 # spawn a platform in each row if appropriate
 func spawn_platforms():
+	# for the first time the game loads because this is called before this files ready
+	if platform_rows.is_empty():
+		init_platform_rows_dict()
 	for platform_row in platform_rows:
 		# track if a platform has been spawned for this row this time the function is called
 		var platform_spawned: bool = false
@@ -74,6 +77,8 @@ func spawn_platforms():
 				spawn_platform_start(platform_row)
 				platform_spawned = true
 		if platform_spawned:
+			# get fruit spawning script
+			var fruit: Node = %Fruit
 			# spawn fruit as well
 			fruit.spawn_fruit(platform_row.last_platform_tile)
 
