@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://bi7513tjliojw" path="res://assets/sprites/pause_button.png" id="1_nt7q6"]
 [ext_resource type="Script" uid="uid://vit5vmlqpvsb" path="res://scripts/ui.gd" id="1_x4jx1"]
+[ext_resource type="FontFile" uid="uid://cw7jc2jui2kau" path="res://assets/fonts/monogram/ttf/monogram.ttf" id="3_yev5y"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_xlq6p"]
 atlas = ExtResource("1_nt7q6")
@@ -41,5 +42,6 @@ offset_top = 15.0
 offset_right = -17.999023
 offset_bottom = 93.0
 grow_horizontal = 0
+theme_override_fonts/font = ExtResource("3_yev5y")
 theme_override_font_sizes/font_size = 64
 text = "Score: 0"

@@ -33,9 +33,7 @@ func kill():
 
 # triggered when a player collects a fruit
 func fruit_collected():
-	# update score
+	# update score by +1
 	GameManager.player_score += 1
-	print("Get tree:")
-	print(get_tree().current_scene)
 	var ui = get_tree().current_scene.get_node("UI")
 	ui.update_score_label()
