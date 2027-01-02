@@ -25,10 +25,14 @@ var game_loading: bool = true
 # restart game
 func restart_game():
 	# TODO make game over menu
+	# reset score
+	player_score = 0
 	# reload the game
 	game_loading = true
+	# reload scene
 	get_tree().reload_current_scene.call_deferred()
 	await get_tree().scene_changed
+	# load new map
 	load_game()
 
 
