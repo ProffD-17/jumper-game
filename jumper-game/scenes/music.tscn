@@ -3,6 +3,7 @@
 [ext_resource type="AudioStream" uid="uid://b6t74ty6ug8xw" path="res://assets/music/SUPER 16-BIT SOUNDS by DYLANN TAYLOR/WAV/SpriteSprint_Loop.wav" id="1_05ggv"]
 
 [node name="Music" type="AudioStreamPlayer" unique_id=1703107583]
+process_mode = 3
 stream = ExtResource("1_05ggv")
 autoplay = true
 bus = &"Music"

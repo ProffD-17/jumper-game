@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://cw7jc2jui2kau" path="res://assets/fonts/monogram/ttf/monogram.ttf" id="3_yev5y"]
 [ext_resource type="Script" uid="uid://dw4st4l0eydxq" path="res://scripts/pause_menu.gd" id="4_8dubc"]
 [ext_resource type="Texture2D" uid="uid://cpdylelk2r405" path="res://assets/sprites/gui/menu_background.png" id="4_wm3ai"]
+[ext_resource type="Texture2D" uid="uid://q065rje35gfx" path="res://assets/sprites/gui/audio_control_buttons.png" id="7_p7vwb"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_8dubc"]
 atlas = ExtResource("3_wm3ai")
@@ -23,6 +24,14 @@ region = Rect2(0, 0, 16, 16)
 [sub_resource type="AtlasTexture" id="AtlasTexture_cgfq5"]
 atlas = ExtResource("3_gdt2y")
 region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ynk4y"]
+atlas = ExtResource("7_p7vwb")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r6qsu"]
+atlas = ExtResource("7_p7vwb")
+region = Rect2(16, 0, 16, 16)
 
 [node name="UI" type="CanvasLayer" unique_id=1010465745]
 
@@ -98,11 +107,12 @@ theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 20
 
-[node name="BoxContainer" type="BoxContainer" parent="PauseMenu/CenterContainer/NinePatchRect/MarginContainer" unique_id=1359469532]
+[node name="GridContainer" type="GridContainer" parent="PauseMenu/CenterContainer/NinePatchRect/MarginContainer" unique_id=1398918510]
 layout_mode = 2
-alignment = 1
+theme_override_constants/h_separation = 12
+columns = 3
 
-[node name="ResumeButton" type="TextureButton" parent="PauseMenu/CenterContainer/NinePatchRect/MarginContainer/BoxContainer" unique_id=67637026]
+[node name="ResumeButton" type="TextureButton" parent="PauseMenu/CenterContainer/NinePatchRect/MarginContainer/GridContainer" unique_id=67637026]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
 texture_normal = SubResource("AtlasTexture_ktti3")
@@ -110,5 +120,14 @@ texture_pressed = SubResource("AtlasTexture_cgfq5")
 ignore_texture_size = true
 stretch_mode = 5
 
+[node name="MusicButton" type="TextureButton" parent="PauseMenu/CenterContainer/NinePatchRect/MarginContainer/GridContainer" unique_id=858152286]
+custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_ynk4y")
+texture_pressed = SubResource("AtlasTexture_r6qsu")
+ignore_texture_size = true
+stretch_mode = 4
+
 [connection signal="pressed" from="HUD/PauseButton" to="PauseMenu" method="_on_pause_button_pressed"]
-[connection signal="pressed" from="PauseMenu/CenterContainer/NinePatchRect/MarginContainer/BoxContainer/ResumeButton" to="PauseMenu" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PauseMenu/CenterContainer/NinePatchRect/MarginContainer/GridContainer/ResumeButton" to="PauseMenu" method="_on_resume_button_pressed"]
+[connection signal="pressed" from="PauseMenu/CenterContainer/NinePatchRect/MarginContainer/GridContainer/MusicButton" to="PauseMenu" method="_on_music_button_pressed"]
