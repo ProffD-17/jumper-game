@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://ch32u48k8k6x5"]
+
+[ext_resource type="AudioStream" uid="uid://b6t74ty6ug8xw" path="res://assets/music/SUPER 16-BIT SOUNDS by DYLANN TAYLOR/WAV/SpriteSprint_Loop.wav" id="1_05ggv"]
+
+[node name="Music" type="AudioStreamPlayer" unique_id=1703107583]
+stream = ExtResource("1_05ggv")
+autoplay = true
+bus = &"Music"

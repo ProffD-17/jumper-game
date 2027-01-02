@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://5ajssvprx86w"
+path="res://.godot/imported/RainySeason_Loop.wav-689ee95fcbb8540ef2c9ea99d70c12a9.sample"
+
+[deps]
+
+source_file="res://assets/music/SUPER 16-BIT SOUNDS by DYLANN TAYLOR/WAV/RainySeason_Loop.wav"
+dest_files=["res://.godot/imported/RainySeason_Loop.wav-689ee95fcbb8540ef2c9ea99d70c12a9.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

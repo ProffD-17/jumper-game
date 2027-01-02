@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://hjhcu6jvyjii"
+path="res://.godot/imported/HomeAgain_Full.wav-770d9ae93d4db4b50b768683a5c1480a.sample"
+
+[deps]
+
+source_file="res://assets/music/SUPER 16-BIT SOUNDS by DYLANN TAYLOR/WAV/HomeAgain_Full.wav"
+dest_files=["res://.godot/imported/HomeAgain_Full.wav-770d9ae93d4db4b50b768683a5c1480a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

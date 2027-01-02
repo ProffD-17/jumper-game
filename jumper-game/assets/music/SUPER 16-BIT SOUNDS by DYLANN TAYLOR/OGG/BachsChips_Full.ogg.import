@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dqbf84yke3tib"
+path="res://.godot/imported/BachsChips_Full.ogg-a340f96191e84632c88dd2c93cba4f4a.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/SUPER 16-BIT SOUNDS by DYLANN TAYLOR/OGG/BachsChips_Full.ogg"
+dest_files=["res://.godot/imported/BachsChips_Full.ogg-a340f96191e84632c88dd2c93cba4f4a.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

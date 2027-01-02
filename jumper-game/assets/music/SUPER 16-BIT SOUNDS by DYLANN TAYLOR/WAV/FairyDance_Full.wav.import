@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c2g2kvp4btsqx"
+path="res://.godot/imported/FairyDance_Full.wav-4fda86b6f0ed80073cfdab611a8154f9.sample"
+
+[deps]
+
+source_file="res://assets/music/SUPER 16-BIT SOUNDS by DYLANN TAYLOR/WAV/FairyDance_Full.wav"
+dest_files=["res://.godot/imported/FairyDance_Full.wav-4fda86b6f0ed80073cfdab611a8154f9.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

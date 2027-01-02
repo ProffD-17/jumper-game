@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://bexp8w7v5ywmu"
+path="res://.godot/imported/RainySeason_Full.ogg-ed7f2bb9e82c1bf5d62df8e8f79afb7c.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/SUPER 16-BIT SOUNDS by DYLANN TAYLOR/OGG/RainySeason_Full.ogg"
+dest_files=["res://.godot/imported/RainySeason_Full.ogg-ed7f2bb9e82c1bf5d62df8e8f79afb7c.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

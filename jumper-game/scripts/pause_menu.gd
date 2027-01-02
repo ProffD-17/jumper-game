@@ -15,6 +15,7 @@ func _input(event: InputEvent) -> void:
 		toggle_pause_menu()
 
 
+# toggle the pause menu and pause/play the game
 func toggle_pause_menu():
 	# toggle game paused
 	get_tree().paused = not get_tree().paused

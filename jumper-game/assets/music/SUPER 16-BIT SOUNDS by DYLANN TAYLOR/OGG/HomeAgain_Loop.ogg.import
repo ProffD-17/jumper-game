@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://w2k51goyavsf"
+path="res://.godot/imported/HomeAgain_Loop.ogg-a4f1260b4ef4fd4bcdc532c1dca37394.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/SUPER 16-BIT SOUNDS by DYLANN TAYLOR/OGG/HomeAgain_Loop.ogg"
+dest_files=["res://.godot/imported/HomeAgain_Loop.ogg-a4f1260b4ef4fd4bcdc532c1dca37394.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

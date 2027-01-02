@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b6t74ty6ug8xw"
+path="res://.godot/imported/SpriteSprint_Loop.wav-576bb2f54e84b9bd9229671441d82785.sample"
+
+[deps]
+
+source_file="res://assets/music/SUPER 16-BIT SOUNDS by DYLANN TAYLOR/WAV/SpriteSprint_Loop.wav"
+dest_files=["res://.godot/imported/SpriteSprint_Loop.wav-576bb2f54e84b9bd9229671441d82785.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

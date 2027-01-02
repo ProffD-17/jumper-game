@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://c2xywj8a5kk03"
+path="res://.godot/imported/DarkFanfare_Full.ogg-b5c3b616bc45486157207b66df89e448.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/SUPER 16-BIT SOUNDS by DYLANN TAYLOR/OGG/DarkFanfare_Full.ogg"
+dest_files=["res://.godot/imported/DarkFanfare_Full.ogg-b5c3b616bc45486157207b66df89e448.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -14,9 +14,14 @@ config/name="jumper-game"
 run/main_scene="uid://jvrxllie7cji"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
+[audio]
+
+buses/default_bus_layout="uid://b67plh8r488o3"
+
 [autoload]
 
 GameManager="*uid://ctlmvtlvm8u17"
+Music="*uid://ch32u48k8k6x5"
 
 [display]
 

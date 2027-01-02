@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://defpspobkotwr"
+path="res://.godot/imported/SpriteSprint_Full.ogg-4bb7f223d2fe8f8d597ed43b700352fb.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/SUPER 16-BIT SOUNDS by DYLANN TAYLOR/OGG/SpriteSprint_Full.ogg"
+dest_files=["res://.godot/imported/SpriteSprint_Full.ogg-4bb7f223d2fe8f8d597ed43b700352fb.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
