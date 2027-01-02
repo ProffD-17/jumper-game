@@ -36,4 +36,5 @@ func fruit_collected():
 	# update score by +1
 	GameManager.player_score += 1
 	var ui = get_tree().current_scene.get_node("UI")
-	ui.update_score_label()
+	var score_label = ui.get_node("HUD/ScoreLabel")
+	score_label.update_score_label()
